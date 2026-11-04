@@ -31,6 +31,8 @@ namespace Sonarr.Api.V3.Config
         public bool ImportExtraFiles { get; set; }
         public string ExtraFileExtensions { get; set; }
         public bool EnableMediaInfo { get; set; }
+        public bool PreferMatroskaBcp47AudioLanguage { get; set; }
+        public string MediaInfoPath { get; set; }
         public string UserRejectedExtensions { get; set; }
         public SeasonPackUpgradeType SeasonPackUpgrade { get; set; }
         public double SeasonPackUpgradeThreshold { get; set; }
@@ -65,6 +67,8 @@ namespace Sonarr.Api.V3.Config
                 ImportExtraFiles = model.ImportExtraFiles,
                 ExtraFileExtensions = model.ExtraFileExtensions,
                 EnableMediaInfo = model.EnableMediaInfo,
+                PreferMatroskaBcp47AudioLanguage = model.PreferMatroskaBcp47AudioLanguage,
+                MediaInfoPath = model.MediaInfoPath,
                 UserRejectedExtensions = model.UserRejectedExtensions,
                 SeasonPackUpgrade = model.SeasonPackUpgrade,
                 SeasonPackUpgradeThreshold = model.SeasonPackUpgradeThreshold

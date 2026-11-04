@@ -21,6 +21,8 @@ export interface MediaManagementSettingsModel {
   autoUnmonitorPreviouslyDownloadedEpisodes: boolean;
   downloadPropersAndRepacks: string;
   enableMediaInfo: boolean;
+  preferMatroskaBcp47AudioLanguage: boolean;
+  mediaInfoPath: string;
   rescanAfterRefresh: string;
   setPermissionsLinux: boolean;
   chmodFolder: string;

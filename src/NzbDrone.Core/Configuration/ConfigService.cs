@@ -226,6 +226,18 @@ namespace NzbDrone.Core.Configuration
             set { SetValue("EnableMediaInfo", value); }
         }
 
+        public bool PreferMatroskaBcp47AudioLanguage
+        {
+            get => GetValueBoolean("PreferMatroskaBcp47AudioLanguage");
+            set => SetValue("PreferMatroskaBcp47AudioLanguage", value);
+        }
+
+        public string MediaInfoPath
+        {
+            get => GetValue("MediaInfoPath");
+            set => SetValue("MediaInfoPath", value);
+        }
+
         public bool UseScriptImport
         {
             get { return GetValueBoolean("UseScriptImport", false); }

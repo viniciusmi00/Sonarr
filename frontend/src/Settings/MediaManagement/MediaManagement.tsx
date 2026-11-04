@@ -566,6 +566,49 @@ function MediaManagement() {
                 <FormRow
                   advancedSettings={showAdvancedSettings}
                   isAdvanced={true}
+                  size={sizes.MEDIUM}
+                >
+                  <FormLabel>
+                    {translate('PreferMatroskaBcp47AudioLanguage')}
+                  </FormLabel>
+
+                  <FormInputHelpText
+                    text={translate('PreferMatroskaBcp47AudioLanguageHelpText')}
+                  />
+
+                  <FormInput
+                    type={inputTypes.CHECK}
+                    name="preferMatroskaBcp47AudioLanguage"
+                    onChange={handleInputChange}
+                    {...settings.preferMatroskaBcp47AudioLanguage}
+                  />
+                </FormRow>
+
+                {settings.preferMatroskaBcp47AudioLanguage?.value ? (
+                  <FormRow
+                    advancedSettings={showAdvancedSettings}
+                    isAdvanced={true}
+                    size={sizes.MEDIUM}
+                  >
+                    <FormLabel>{translate('MediaInfoPath')}</FormLabel>
+
+                    <FormInputHelpText
+                      text={translate('MediaInfoPathHelpText')}
+                    />
+
+                    <FormInput
+                      type={inputTypes.PATH}
+                      name="mediaInfoPath"
+                      includeFiles={false}
+                      onChange={handleInputChange}
+                      {...settings.mediaInfoPath}
+                    />
+                  </FormRow>
+                ) : null}
+
+                <FormRow
+                  advancedSettings={showAdvancedSettings}
+                  isAdvanced={true}
                 >
                   <FormLabel>
                     {translate('RescanSeriesFolderAfterRefresh')}
