@@ -19,6 +19,7 @@ namespace NzbDrone.Core.MediaFiles.MediaInfo
     public class VideoFileInfoReader : IVideoFileInfoReader
     {
         private readonly IDiskProvider _diskProvider;
+        private readonly IMatroskaLanguageService _matroskaLanguageService;
         private readonly Logger _logger;
 
         public const int MINIMUM_MEDIA_INFO_SCHEMA_REVISION = 14;
@@ -29,9 +30,10 @@ namespace NzbDrone.Core.MediaFiles.MediaInfo
         private static readonly string[] PqTransferFunctions = { "smpte2084" };
         private static readonly string[] ValidHdrTransferFunctions = HlgTransferFunctions.Concat(PqTransferFunctions).ToArray();
 
-        public VideoFileInfoReader(IDiskProvider diskProvider, Logger logger)
+        public VideoFileInfoReader(IDiskProvider diskProvider, IMatroskaLanguageService matroskaLanguageService, Logger logger)
         {
             _diskProvider = diskProvider;
+            _matroskaLanguageService = matroskaLanguageService;
             _logger = logger;
 
             // We bundle ffprobe for all platforms
@@ -66,6 +68,7 @@ namespace NzbDrone.Core.MediaFiles.MediaInfo
                     analysis = FFProbe.Analyse(filename, customArguments: "-probesize 150000000 -analyzeduration 150000000");
                 }
 
+                var matroskaLanguages = _matroskaLanguageService.GetLanguageIetf(filename);
                 var mediaInfoModel = new MediaInfoModel();
                 mediaInfoModel.ContainerFormat = analysis.Format.FormatName;
                 mediaInfoModel.VideoFormat = primaryVideoStream?.CodecName;
@@ -121,7 +124,9 @@ namespace NzbDrone.Core.MediaFiles.MediaInfo
                     {
                         var model = new MediaInfoSubtitleStreamModel
                         {
-                            Language = stream.Language,
+                            Language = matroskaLanguages.Subtitles.TryGetValue(stream.Index, out var subtitleLanguageIetf)
+                                ? subtitleLanguageIetf
+                                : stream.Language,
                             Format = stream.CodecName,
                         };
 

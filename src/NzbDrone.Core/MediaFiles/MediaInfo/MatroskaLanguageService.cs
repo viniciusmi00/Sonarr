@@ -11,9 +11,15 @@ using NzbDrone.Core.Configuration;
 
 namespace NzbDrone.Core.MediaFiles.MediaInfo
 {
+    public sealed class MatroskaLanguageInfo
+    {
+        public Dictionary<int, string> Audio { get; } = new();
+        public Dictionary<int, string> Subtitles { get; } = new();
+    }
+
     public interface IMatroskaLanguageService
     {
-        Dictionary<int, string> GetAudioLanguageIetf(string filePath);
+        MatroskaLanguageInfo GetLanguageIetf(string filePath);
     }
 
     public class MatroskaLanguageService : IMatroskaLanguageService
@@ -97,9 +103,9 @@ namespace NzbDrone.Core.MediaFiles.MediaInfo
             return "mediainfo";
         }
 
-        public Dictionary<int, string> GetAudioLanguageIetf(string filePath)
+        public MatroskaLanguageInfo GetLanguageIetf(string filePath)
         {
-            var result = new Dictionary<int, string>();
+            var result = new MatroskaLanguageInfo();
 
             if (!_configService.PreferMatroskaBcp47AudioLanguage)
             {
@@ -159,7 +165,9 @@ namespace NzbDrone.Core.MediaFiles.MediaInfo
 
                 foreach (var track in tracks)
                 {
-                    if (track.GetProperty("@type").GetString() != "Audio")
+                    var trackType = track.GetProperty("@type").GetString();
+
+                    if (trackType != "Audio" && trackType != "Text")
                     {
                         continue;
                     }
@@ -171,22 +179,44 @@ namespace NzbDrone.Core.MediaFiles.MediaInfo
                         language = ietf.GetString();
                     }
 
-                    if (language.IsNullOrWhiteSpace() && track.TryGetProperty("Language", out var lang))
+                    if (language.IsNullOrWhiteSpace() && track.TryGetProperty("Language", out var languageValue))
                     {
-                        language = lang.GetString();
+                        language = languageValue.GetString();
                     }
 
-                    if (language.IsNotNullOrWhiteSpace())
+                    if (language.IsNullOrWhiteSpace())
                     {
-                        result[audioIndex] = language;
+                        continue;
                     }
 
-                    audioIndex++;
+                    if (trackType == "Audio")
+                    {
+                        result.Audio[audioIndex] = language;
+                        audioIndex++;
+                    }
+                    else
+                    {
+                        if (!track.TryGetProperty("StreamOrder", out var streamOrderValue))
+                        {
+                            continue;
+                        }
+
+                        if (!int.TryParse(
+                                streamOrderValue.ValueKind == JsonValueKind.String
+                                    ? streamOrderValue.GetString()
+                                    : streamOrderValue.ToString(),
+                                out var streamOrder))
+                        {
+                            continue;
+                        }
+
+                        result.Subtitles[streamOrder] = language;
+                    }
                 }
             }
             catch (Exception ex)
             {
-                _logger.Error(ex, "Unable to read Matroska audio languages using MediaInfo for {0}", filePath);
+                _logger.Error(ex, "Unable to read Matroska languages using MediaInfo for {0}", filePath);
             }
 
             return result;
