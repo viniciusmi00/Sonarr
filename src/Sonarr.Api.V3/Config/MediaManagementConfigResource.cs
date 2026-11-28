@@ -33,6 +33,7 @@ namespace Sonarr.Api.V3.Config
         public bool EnableMediaInfo { get; set; }
         public bool PreferMatroskaBcp47AudioLanguage { get; set; }
         public string MediaInfoPath { get; set; }
+        public bool LocalizeAudioLanguageNames { get; set; }
         public string UserRejectedExtensions { get; set; }
         public SeasonPackUpgradeType SeasonPackUpgrade { get; set; }
         public double SeasonPackUpgradeThreshold { get; set; }
@@ -69,6 +70,7 @@ namespace Sonarr.Api.V3.Config
                 EnableMediaInfo = model.EnableMediaInfo,
                 PreferMatroskaBcp47AudioLanguage = model.PreferMatroskaBcp47AudioLanguage,
                 MediaInfoPath = model.MediaInfoPath,
+                LocalizeAudioLanguageNames = model.LocalizeAudioLanguageNames,
                 UserRejectedExtensions = model.UserRejectedExtensions,
                 SeasonPackUpgrade = model.SeasonPackUpgrade,
                 SeasonPackUpgradeThreshold = model.SeasonPackUpgradeThreshold

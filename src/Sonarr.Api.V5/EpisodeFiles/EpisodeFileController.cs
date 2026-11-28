@@ -155,7 +155,10 @@ public class EpisodeFileController : RestControllerWithSignalR<EpisodeFileResour
             if (resourceEpisodeFile.Languages != null)
             {
                 // Don't allow user to set files with 'Original' language
-                episodeFile.Languages = resourceEpisodeFile.Languages.Where(l => l != null && l != Language.Original).ToList();
+                episodeFile.Languages = resourceEpisodeFile.Languages
+                    .Where(l => l != null && l.Id != Language.Original.Id)
+                    .Select(l => (Language)l.Id)
+                    .ToList();
             }
 
             if (resourceEpisodeFile.Quality != null)

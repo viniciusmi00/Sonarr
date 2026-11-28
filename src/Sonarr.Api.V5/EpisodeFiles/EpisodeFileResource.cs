@@ -1,10 +1,13 @@
+using NzbDrone.Common.Extensions;
 using NzbDrone.Core.CustomFormats;
 using NzbDrone.Core.DecisionEngine.Specifications;
 using NzbDrone.Core.Languages;
 using NzbDrone.Core.MediaFiles;
+using NzbDrone.Core.Parser;
 using NzbDrone.Core.Parser.Model;
 using NzbDrone.Core.Qualities;
 using Sonarr.Api.V5.CustomFormats;
+using Sonarr.Api.V5.Localization;
 using Sonarr.Http.REST;
 
 namespace Sonarr.Api.V5.EpisodeFiles
@@ -19,7 +22,7 @@ namespace Sonarr.Api.V5.EpisodeFiles
         public DateTime DateAdded { get; set; }
         public string? SceneName { get; set; }
         public string? ReleaseGroup { get; set; }
-        public List<Language> Languages { get; set; } = [];
+        public List<LanguageResource> Languages { get; set; } = [];
         public QualityModel? Quality { get; set; }
         public List<CustomFormatResource> CustomFormats { get; set; } = [];
         public int CustomFormatScore { get; set; }
@@ -50,7 +53,9 @@ namespace Sonarr.Api.V5.EpisodeFiles
                 DateAdded = model.DateAdded,
                 SceneName = model.SceneName,
                 ReleaseGroup = model.ReleaseGroup,
-                Languages = model.Languages,
+                Languages = model.Languages?
+                    .Select(ToLanguageResource)
+                    .ToList() ?? [],
                 Quality = model.Quality,
                 MediaInfo = model.MediaInfo.ToResource(model.SceneName),
                 QualityCutoffNotMet = upgradableSpecification.QualityCutoffNotMet(series.QualityProfile!.Value, model.Quality),
@@ -58,6 +63,26 @@ namespace Sonarr.Api.V5.EpisodeFiles
                 CustomFormatScore = customFormatScore,
                 IndexerFlags = (int)model.IndexerFlags,
                 ReleaseType = model.ReleaseType,
+            };
+        }
+
+        private static LanguageResource ToLanguageResource(Language language)
+        {
+            var isoLanguage = IsoLanguages.Get(language);
+
+            var identifier = isoLanguage?.TwoLetterCode;
+
+            if (identifier.IsNotNullOrWhiteSpace() &&
+                isoLanguage!.CountryCode.IsNotNullOrWhiteSpace())
+            {
+                identifier += $"-{isoLanguage.CountryCode.ToUpperInvariant()}";
+            }
+
+            return new LanguageResource
+            {
+                Id = language.Id,
+                Name = language.Name,
+                Identifier = identifier
             };
         }
     }

@@ -9,4 +9,5 @@ public class LanguageResource : RestResource
     public new int Id { get; set; }
     public string? Name { get; set; }
     public string? NameLower => Name?.ToLowerInvariant();
+    public string? Identifier { get; set; }
 }

@@ -1361,6 +1361,8 @@
   "ListsLoadError": "Unable to load Lists",
   "Local": "Local",
   "LocalAirDate": "Local Air Date",
+  "LocalizeAudioLanguageNames": "Localize Audio Language Names",
+  "LocalizeAudioLanguageNamesHelpText": "Display audio language names using the selected UI language instead of the backend language name. For example, in Brazilian Portuguese UI, show 'Português do Brasil' instead of 'Brazilian Portuguese'.",
   "LocalPath": "Local Path",
   "LocalStorageIsNotSupported": "Local Storage is not supported or disabled. A plugin or private browsing may have disabled it.",
   "Location": "Location",

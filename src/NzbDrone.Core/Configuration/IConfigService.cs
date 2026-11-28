@@ -38,6 +38,7 @@ namespace NzbDrone.Core.Configuration
         bool EnableMediaInfo { get; set; }
         bool PreferMatroskaBcp47AudioLanguage { get; set; }
         string MediaInfoPath { get; set; }
+        bool LocalizeAudioLanguageNames { get; set; }
         bool UseScriptImport { get; set; }
         string ScriptImportPath { get; set; }
         bool ImportExtraFiles { get; set; }

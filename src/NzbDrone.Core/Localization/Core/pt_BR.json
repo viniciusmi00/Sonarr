@@ -2600,5 +2600,7 @@
     "MediaInfoPath": "Caminho do MediaInfo",
     "MediaInfoPathHelpText": "Caminho para o executável do MediaInfo CLI. Deixe em branco para usar o 'mediainfo' a partir do PATH.",
     "PreferMatroskaBcp47AudioLanguage": "Usar MediaInfo para tags de idioma de áudio regionais (Matroska BCP-47)",
-    "PreferMatroskaBcp47AudioLanguageHelpText": "Usa as tags 'Idioma' de áudio BCP-47 lidas pelo MediaInfo em vez das tags legadas lidas pelo ffprobe. Isso preserva idiomas regionais, como en-US e pt-BR. Requer o MediaInfo instalado no PATH do sistema ou configurado abaixo, em Caminho do MediaInfo. A mídia existente deve ser removida da biblioteca e importada novamente para que as tags de idioma sejam re-escaneadas."
+    "PreferMatroskaBcp47AudioLanguageHelpText": "Usa as tags 'Idioma' de áudio BCP-47 lidas pelo MediaInfo em vez das tags legadas lidas pelo ffprobe. Isso preserva idiomas regionais, como en-US e pt-BR. Requer o MediaInfo instalado no PATH do sistema ou configurado abaixo, em Caminho do MediaInfo. A mídia existente deve ser removida da biblioteca e importada novamente para que as tags de idioma sejam re-escaneadas.",
+    "LocalizeAudioLanguageNames": "Localizar Nomes de Idiomas de Áudio",
+    "LocalizeAudioLanguageNamesHelpText": "Exibe os nomes dos idiomas de áudio usando o idioma de interface selecionado, em vez do nome de idioma definido pelo Sonarr. Por exemplo, com a interface em português do Brasil, exibe 'Português do Brasil' em vez de 'Brazilian Portuguese'."
 }

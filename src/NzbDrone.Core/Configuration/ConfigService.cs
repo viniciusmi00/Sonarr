@@ -238,6 +238,12 @@ namespace NzbDrone.Core.Configuration
             set => SetValue("MediaInfoPath", value);
         }
 
+        public bool LocalizeAudioLanguageNames
+        {
+            get => GetValueBoolean("LocalizeAudioLanguageNames");
+            set => SetValue("LocalizeAudioLanguageNames", value);
+        }
+
         public bool UseScriptImport
         {
             get { return GetValueBoolean("UseScriptImport", false); }
