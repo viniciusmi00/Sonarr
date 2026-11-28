@@ -3,6 +3,8 @@ import Label from 'Components/Label';
 import Popover from 'Components/Tooltip/Popover';
 import { kinds, tooltipPositions } from 'Helpers/Props';
 import Language from 'Language/Language';
+import useLanguageName from 'Language/useLanguageName';
+import { useMediaManagementSettingsValues } from 'Settings/MediaManagement/useMediaManagementSettings';
 import translate from 'Utilities/String/translate';
 
 interface EpisodeLanguagesProps {
@@ -13,6 +15,10 @@ interface EpisodeLanguagesProps {
 
 function EpisodeLanguages(props: EpisodeLanguagesProps) {
   const { className, languages, isCutoffNotMet = true } = props;
+  const getLanguageName = useLanguageName();
+  const mediaManagementSettings = useMediaManagementSettingsValues();
+  const localizeAudioLanguageNames =
+    mediaManagementSettings?.localizeAudioLanguageNames ?? false;
 
   // TODO: Typescript - Remove once everything is converted
   if (!languages || languages.length === 0) {
@@ -25,7 +31,9 @@ function EpisodeLanguages(props: EpisodeLanguagesProps) {
         className={className}
         kind={isCutoffNotMet ? kinds.INVERSE : kinds.DEFAULT}
       >
-        {languages[0].name}
+        {localizeAudioLanguageNames && languages[0].identifier
+          ? getLanguageName(languages[0].identifier)
+          : languages[0].name}
       </Label>
     );
   }
@@ -45,7 +53,11 @@ function EpisodeLanguages(props: EpisodeLanguagesProps) {
       body={
         <ul>
           {languages.map((language) => (
-            <li key={language.id}>{language.name}</li>
+            <li key={language.id}>
+              {localizeAudioLanguageNames && language.identifier
+                ? getLanguageName(language.identifier)
+                : language.name}
+            </li>
           ))}
         </ul>
       }

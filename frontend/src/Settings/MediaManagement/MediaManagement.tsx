@@ -609,6 +609,27 @@ function MediaManagement() {
                 <FormRow
                   advancedSettings={showAdvancedSettings}
                   isAdvanced={true}
+                  size={sizes.MEDIUM}
+                >
+                  <FormLabel>
+                    {translate('LocalizeAudioLanguageNames')}
+                  </FormLabel>
+
+                  <FormInputHelpText
+                    text={translate('LocalizeAudioLanguageNamesHelpText')}
+                  />
+
+                  <FormInput
+                    type={inputTypes.CHECK}
+                    name="localizeAudioLanguageNames"
+                    onChange={handleInputChange}
+                    {...settings.localizeAudioLanguageNames}
+                  />
+                </FormRow>
+
+                <FormRow
+                  advancedSettings={showAdvancedSettings}
+                  isAdvanced={true}
                 >
                   <FormLabel>
                     {translate('RescanSeriesFolderAfterRefresh')}

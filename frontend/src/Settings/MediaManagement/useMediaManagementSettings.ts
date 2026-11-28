@@ -23,6 +23,7 @@ export interface MediaManagementSettingsModel {
   enableMediaInfo: boolean;
   preferMatroskaBcp47AudioLanguage: boolean;
   mediaInfoPath: string;
+  localizeAudioLanguageNames: boolean;
   rescanAfterRefresh: string;
   setPermissionsLinux: boolean;
   chmodFolder: string;

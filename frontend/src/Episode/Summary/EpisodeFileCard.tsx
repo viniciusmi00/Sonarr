@@ -16,6 +16,7 @@ import formatCustomFormatScore from 'Utilities/Number/formatCustomFormatScore';
 import translate from 'Utilities/String/translate';
 import MediaInfo from './MediaInfo';
 import styles from './EpisodeFileCard.module.css';
+import { useMediaManagementSettingsValues } from 'Settings/MediaManagement/useMediaManagementSettings';
 
 interface EpisodeFileCardProps {
   episodeFile: EpisodeFile;
@@ -76,6 +77,11 @@ function EpisodeFileCard({
 
   const getLanguageName = useLanguageName();
 
+  const mediaManagementSettings = useMediaManagementSettingsValues();
+
+  const localizeAudioLanguageNames =
+    mediaManagementSettings?.localizeAudioLanguageNames ?? false;
+
   const [
     isRemoveEpisodeFileModalOpen,
     setRemoveEpisodeFileModalOpen,
@@ -102,7 +108,13 @@ function EpisodeFileCard({
     .filter(Boolean)
     .join(' ');
 
-  const languageNames = languages.map(({ name }) => name).join(' · ');
+  const languageNames = languages
+    .map((language) =>
+      localizeAudioLanguageNames && language.identifier
+        ? getLanguageName(language.identifier)
+        : language.name
+    )
+    .join(' · ');
 
   const subtitleNames = getMediaLanguageNames(
     (mediaInfo?.subtitleStreams ?? []).map(({ language }) => language),

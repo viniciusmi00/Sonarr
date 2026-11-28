@@ -1,6 +1,7 @@
 interface Language {
   id: number;
   name: string;
+  identifier?: string;
 }
 
 export const DEFAULT_LANGUAGE: Language = Object.freeze({
